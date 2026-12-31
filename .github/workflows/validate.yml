@@ -1,0 +1,33 @@
+name: Validate Catalog
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install riveratlas/atlas-kit
+        run: python -m pip install --upgrade pip && pip install "git+https://github.com/riveratlas/atlas-kit.git"
+
+      - name: Validate catalog.json and inspect stats
+        run: |
+          test -s README.md
+          atlas-kit validate catalog.json
+          atlas-kit stats catalog.json

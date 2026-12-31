@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "domain": "speech-recognition",
+  "title": "State-of-the-Art Speech Recognition Models",
+  "description": "Curated catalog of landmark Automatic Speech Recognition (ASR) models spanning streaming transducers, Conformer architectures, self-supervised encoders, and multilingual systems.",
+  "repository": "https://github.com/riveratlas/Speech-Recognition",
+  "models": [
+    {
+      "id": "rnn-transducer",
+      "name": "RNN-Transducer (RNN-T)",
+      "category": "Streaming and Real-Time Models",
+      "year": 2012,
+      "organization": "University of Toronto",
+      "paper_title": "Sequence Transduction with Recurrent Neural Networks",
+      "paper_url": "https://arxiv.org/abs/1211.3711",
+      "code_url": "https://github.com/NVIDIA/NeMo",
+      "summary": "End-to-end sequence transduction architecture combining acoustic encoder, prediction network, and joint network for low-latency streaming ASR.",
+      "tags": ["asr", "streaming", "transducer"]
+    },
+    {
+      "id": "deep-speech-2",
+      "name": "Deep Speech 2",
+      "category": "End-to-End CTC Models",
+      "year": 2015,
+      "organization": "Baidu Research",
+      "paper_title": "Deep Speech 2: End-to-End Speech Recognition in English and Mandarin",
+      "paper_url": "https://arxiv.org/abs/1512.02595",
+      "code_url": null,
+      "summary": "End-to-end deep convolutional and recurrent neural network trained with CTC across both English and Mandarin speech.",
+      "tags": ["asr", "ctc", "end-to-end"]
+    },
+    {
+      "id": "conformer",
+      "name": "Conformer",
+      "category": "End-to-End ASR",
+      "year": 2020,
+      "organization": "Google Research",
+      "paper_title": "Conformer: Convolution-augmented Transformer for Speech Recognition",
+      "paper_url": "https://arxiv.org/abs/2005.08100",
+      "code_url": "https://github.com/espnet/espnet",
+      "summary": "Combines depthwise separable convolution modules with Transformer self-attention to capture both local acoustic features and global context.",
+      "tags": ["asr", "conformer", "transformer"]
+    },
+    {
+      "id": "wav2vec-2",
+      "name": "wav2vec 2.0",
+      "category": "Self-Supervised Pretrained Models",
+      "year": 2020,
+      "organization": "Facebook AI Research",
+      "paper_title": "wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations",
+      "paper_url": "https://arxiv.org/abs/2006.11477",
+      "code_url": "https://github.com/facebookresearch/fairseq",
+      "summary": "Self-supervised speech encoder solving a contrastive task over quantized latent representations learned directly from raw waveforms.",
+      "tags": ["asr", "self-supervised", "contrastive"]
+    },
+    {
+      "id": "hubert",
+      "name": "HuBERT",
+      "category": "Self-Supervised Pretrained Models",
+      "year": 2021,
+      "organization": "Facebook AI Research",
+      "paper_title": "HuBERT: Self-Supervised Speech Representation Learning by Masked Prediction of Hidden Units",
+      "paper_url": "https://arxiv.org/abs/2106.07447",
+      "code_url": "https://github.com/facebookresearch/fairseq",
+      "summary": "Predicts masked discrete acoustic units discovered by offline k-means clustering to learn high-quality speech representations.",
+      "tags": ["asr", "self-supervised", "masked-prediction"]
+    },
+    {
+      "id": "whisper",
+      "name": "Whisper",
+      "category": "Multilingual Models",
+      "year": 2022,
+      "organization": "OpenAI",
+      "paper_title": "Robust Speech Recognition via Large-Scale Weak Supervision",
+      "paper_url": "https://arxiv.org/abs/2212.04356",
+      "code_url": "https://github.com/openai/whisper",
+      "summary": "Multitask encoder-decoder Transformer trained on 680,000 hours of weakly supervised multilingual speech for transcription, translation, and language identification.",
+      "tags": ["asr", "multilingual", "transformer"]
+    }
+  ]
+}
